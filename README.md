@@ -24,3 +24,18 @@ TraceMails is a cybersecurity project focused on email forensic analysis, phishi
 Do not upload live credentials, private correspondence or confidential client data. AI-assisted classifications require analyst validation.
 
 Maintained by Ratik Raj.
+
+## Reproducible offline demo
+
+[View the implementation and self-tests](demo.py). Requires Python 3.10+; no third-party packages, external services or API keys.
+
+```bash
+python demo.py
+python demo.py --self-test
+```
+
+**Observed result:** The synthetic email produces two review flags: sender/reply-to domain mismatch and a header-reported authentication failure. It also reports one Received hop. This is an educational parser, not the deployed TraceMails application.
+
+**Validation:** 4 automated self-tests passed locally using Python 3.12 with synthetic fixtures. The demo also ran successfully.
+
+**Scope:** AI-assisted educational implementation. Review before operational use; the broader portfolio roadmap remains in progress.
